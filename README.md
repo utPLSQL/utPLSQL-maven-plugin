@@ -346,6 +346,10 @@ All parameters are optional:
                             <!-- Default: 0 (no timeout) -->
                             <oraStuckTimeout>0</oraStuckTimeout>
 
+                            <!-- Print the utPLSQL support line in the documentation, TAP and HTML coverage reports. -->
+                            <!-- Requires utPLSQL 3.2.4 or newer. Default: true -->
+                            <supportInfo>true</supportInfo>
+
                             <!-- Reporters and their output. -->
                             <!-- Default: UT_DOCUMENTATION_REPORTER to the console. -->
                             <reporters>
@@ -484,6 +488,7 @@ The plugin's integration tests double as examples, in
 | `-r`, `--random-test-order`        | `randomTestOrder`                                        |
 | `-seed`, `--random-test-order-seed` | `randomTestOrderSeed`                                   |
 | `--ora-stuck-timeout`              | `oraStuckTimeout`                                        |
+| `--no-support-info`                | `supportInfo` set to `false`                             |
 | `-include`                         | `includeObject`                                          |
 | `-exclude`                         | `excludeObject`                                          |
 | `-include-schema-expr`             | `includeSchemaExpr`                                      |

@@ -322,6 +322,32 @@ class UtPlsqlMojoTest {
     }
 
     /**
+     * Support info
+     * <p>
+     * Given : a pom.xml with supportInfo=false
+     * When : pom is read
+     * Then : Property is set
+     */
+    @Test
+    @Basedir(UNIT_TESTS + "support_info")
+    void support_info(@InjectMojo(goal = "test", pom = "pom.xml") UtPlsqlMojo utPlsqlMojo) {
+        assertFalse(utPlsqlMojo.supportInfo);
+    }
+
+    /**
+     * Support info default
+     * <p>
+     * Given : a pom.xml without supportInfo
+     * When : pom is read
+     * Then : Property is true
+     */
+    @Test
+    @Basedir(UNIT_TESTS + "ora_stuck_timeout")
+    void support_info_default(@InjectMojo(goal = "test", pom = "pom.xml") UtPlsqlMojo utPlsqlMojo) {
+        assertTrue(utPlsqlMojo.supportInfo);
+    }
+
+    /**
      * Set ORA Stuck Timeout
      * <p>
      * Given : a pom.xml with oraStuckTimeout=0
