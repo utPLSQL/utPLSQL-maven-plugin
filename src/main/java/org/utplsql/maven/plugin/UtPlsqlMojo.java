@@ -147,6 +147,9 @@ public class UtPlsqlMojo extends AbstractMojo {
     @Parameter(defaultValue = "0")
     Integer oraStuckTimeout;
 
+    @Parameter(defaultValue = "true")
+    boolean supportInfo;
+
     private final SqlFileScanner sqlFileScanner = new SqlFileScanner();
 
     @Override
@@ -183,7 +186,8 @@ public class UtPlsqlMojo extends AbstractMojo {
                         .randomTestOrder(randomTestOrder)
                         .randomTestOrderSeed(randomTestOrderSeed)
                         .failOnErrors(!ignoreFailure)
-                        .oraStuckTimeout(oraStuckTimeout);
+                        .oraStuckTimeout(oraStuckTimeout)
+                        .supportInfo(supportInfo);
 
                 if (isNotBlank(excludeObject)) {
                     if (excludeObject.contains(",")) {
